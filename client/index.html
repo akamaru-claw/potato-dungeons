@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Potato Dungeons</title>
+<meta name="description" content="Zwölf Ebenen im Knollenturm, ganz oben wartet der Kartoffelkönig. Allein oder mit bis zu fünf Freunden, direkt im Browser.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17101f">
+<meta property="og:title" content="Potato Dungeons">
+<meta property="og:description" content="Zwölf Ebenen im Knollenturm, ganz oben wartet der König. Komm mit rauf.">
+<meta property="og:image" content="https://dungeon.example.org/%OG%">
+<meta property="og:url" content="https://dungeon.example.org/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="%ICON%" type="image/png">
+<link rel="apple-touch-icon" href="%ICON%">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="%FONT1%" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="%CSS%">
+</head>
+<body>
+<canvas id="bild" aria-label="Spielfeld"></canvas>
+<div id="rot" aria-hidden="true"></div>
+<div id="schilder" aria-hidden="true"></div>
+<div id="turmkarte" hidden aria-hidden="true"></div>
+<div id="hud" hidden></div>
+<div id="stick" hidden aria-hidden="true"><i></i></div>
+<div id="blende" aria-hidden="true"></div>
+<div id="ansage" role="status" hidden></div>
+<div id="schirme"></div>
+<div id="funk" role="status" hidden>Verbindung weg, ich versuche es wieder …</div>
+<div id="hinweise" aria-live="polite"></div>
+<div id="laden"><h1>Potato<br>Dungeons</h1><div class="balken"><i></i></div><span>0 %</span></div>
+<script src="%CONF%"></script>
+<script type="module" src="%JS%"></script>
+</body>
+</html>

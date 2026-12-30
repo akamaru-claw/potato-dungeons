@@ -1,0 +1,116 @@
+
+/* ========== Nur in der Spielhalle (Bauziel „spielhalle“), hängt hinter stil.css ========== */
+/* ---------- Aufstellung: eine Seite für allein, Gruppe und Raum. Handy: Kartoffeln oben, Wahl unten. Rechner: Wahl links, Kartoffeln rechts ---------- */
+div.stell{display:grid;grid-template:"ecke seite" auto "buehne buehne" minmax(104px,1fr) "blatt blatt" minmax(0,auto)/auto minmax(0,1fr);gap:8px 12px;min-height:0;width:min(100%,560px);margin:0 auto}
+.stell>.ecke{grid-area:ecke;display:flex;gap:10px;align-self:start}.stell.raum>.ecke{flex-direction:column}
+.stell>.seite{grid-area:seite;justify-self:end;align-self:start}.stell>.seite>.knopf{min-height:48px;padding:8px 16px 11px;border-radius:16px}
+.stell>.buehne{grid-area:buehne;position:relative;display:grid;align-items:end;justify-items:center;min-height:0;pointer-events:none}.buehne>*{pointer-events:auto}
+.stell>.blech{grid-area:blatt;margin:0 -2px}.stell .blech>.roll{padding:14px 14px 2px;gap:12px}.stell .blech footer{padding:10px 14px 14px;display:grid;gap:9px}
+.stell p.klein{font-weight:500;line-height:1.3}
+/* Name und Stufe unter der eigenen Kartoffel */
+.ichschild{background:oklch(17% .035 305/.86);border-radius:14px;padding:7px 15px 8px;font-weight:700;font-size:15px;line-height:1.2;color:var(--matt)}.ichschild b{color:var(--hell);font-weight:800}button.ichschild{min-height:44px;box-shadow:inset 0 0 0 2px var(--butter)}button.ichschild b{color:var(--butter)}
+.zahl{position:absolute;left:50%;top:30%;translate:-50% -50%;font:400 104px/1 var(--f-gross);color:var(--butter);-webkit-text-stroke:16px var(--p0);paint-order:stroke fill;pointer-events:none;z-index:2}.zahl:empty{display:none}.zahl.hops2{animation:hops2 .5s cubic-bezier(.2,1.6,.4,1)}@keyframes hops2{from{scale:1.7;opacity:0}}
+/* Kartoffel und Artefakt: alle drei auf einen Blick */
+.wahlreihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wahlreihe button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:76px;padding:7px 4px 8px;border-radius:17px;background:var(--p2);transition:transform .09s}.wahlreihe button:active{transform:scale(.97)}.wahlreihe b{font-size:14px;line-height:1.15;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.wahlreihe .an{background:var(--p3);box-shadow:inset 0 0 0 3px var(--butter)}@media(hover:hover){.wahlreihe button:not(.an):hover{background:var(--p3)}}
+.kopfb{width:46px;height:46px;object-fit:contain;flex:none;display:block}.wahlreihe .kopfb{width:62px;height:62px;margin:-6px 0 -7px}.schirm.einst .roll{gap:12px}
+.stell .feld{gap:6px}.stell .artefakt>.klein{min-height:2.6em}
+/* Zu dritt fällt der Satz zur Kartoffel weg, ab vier auch die Überschriften: Sonst müsste man am Handy rollen */
+.stell.eng .kartoffel>.klein,.stell.dicht .feld>span:first-child{display:none}.stell.dicht .artefakt>.klein{min-height:0}.stell.dicht .blech>.roll{gap:9px;padding-top:12px}.stell.dicht .leute2{gap:6px}.stell.dicht .wahlreihe button{min-height:72px}
+/* So wird gespielt: eine Zeile, ein Tipp */
+.regel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;background:var(--p2);border-radius:17px;padding:8px 14px 8px 11px;min-height:58px}.regel b{display:block;font-weight:800;line-height:1.2}.regel small{display:block;color:var(--matt);font-size:14px;font-weight:600}.regel .aendern{color:var(--butter);font-weight:800;font-size:15px}button.regel:active{transform:scale(.985)}@media(hover:hover){button.regel:hover{background:var(--p3)}}
+div.regel{background:none;padding:0 4px;min-height:44px}
+/* Mitspieler */
+.leute2{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}.leute2[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+.mensch2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;background:var(--p2);border-radius:15px;padding:4px 10px 4px 7px;min-height:46px}.mensch2 .kopfb{width:34px;height:34px}.mensch2 .lang{font-size:13.5px!important;hyphens:auto;-webkit-hyphens:auto}.mensch2 b{display:block;font-size:14.5px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}.mensch2 small{display:block;font-size:13px;font-weight:600;color:var(--matt);line-height:1.2}.mensch2 .du{font-style:normal}.mensch2 .ico{color:var(--p4)}.mensch2.ich2{box-shadow:inset 0 0 0 2px var(--p4)}.mensch2.weg{opacity:.5}
+.fehlt2{background:none;box-shadow:inset 0 0 0 2px var(--p3)}.fehlt2 i.kopfb{border-radius:50%;background:var(--p3);animation:puls3 .9s infinite alternate}
+.warten{font-weight:700;text-align:center;font-size:17px;line-height:1.3;min-height:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .32em}.warten b{font-weight:800;color:var(--butter)}.warten [data-los]{font:400 26px/1 var(--f-gross);min-width:1.2em;text-align:center}.warten .punkte3{padding:0 0 0 6px;gap:5px}.warten .punkte3 i{width:8px;height:8px}
+/* Raum: Code, QR und Einladen */
+.raumkarte{display:flex;gap:12px;align-items:stretch;background:var(--p1);border-radius:22px;padding:10px 10px 10px 16px}.raumkarte>div{display:grid;align-content:space-between;gap:2px}.raumkarte small{font-weight:700;color:var(--matt);font-size:14px;line-height:1}.code2{font:400 33px/1 var(--f-gross);letter-spacing:.09em;color:var(--butter);user-select:text;-webkit-user-select:text}.raumkarte .knopf{padding:8px 14px 10px}
+.qr2{border-radius:13px;width:104px;height:104px}.qr{display:block}.qr2 .qr{width:100%;height:100%}
+.qrgross{display:grid;justify-items:center;gap:10px;text-align:center}.qrgross .qr{width:min(210px,58vw);height:min(210px,58vw);border-radius:18px;padding:9px}.qrgross b{letter-spacing:.08em;color:var(--butter)}
+.freund{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--p2);border-radius:16px;padding:7px 8px 7px 15px;min-height:58px}.freund b{display:block;font-weight:800;line-height:1.2}.freund small{color:var(--matt);font-size:14px;font-weight:600}.einladefenster .text{font-weight:500}
+/* Spitzname */
+.namensfrage{display:grid;gap:11px}.fehlt{color:var(--ruebe);font-weight:700;line-height:1.3}.fehlt:empty{display:none}.verweis{color:var(--butter);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}.fehlt .verweis,.text .verweis{min-height:0;padding:0;display:inline}
+/* ---------- Ergebnis ---------- */
+.fenster.ende2{width:min(100%,460px);gap:12px}.ende2>.roll{gap:12px}.ende2 .tasten{display:grid;gap:9px}.ende2 .knopf.gross{min-height:54px;padding:11px 20px 14px}
+.xpb{display:grid;gap:9px;background:var(--p2);border-radius:18px;padding:13px 15px 14px}.xpb>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.xpb>div>b{font:400 25px/1 var(--f-gross);color:var(--butter)}.xpb>div>span{font-weight:800}.xpb.hoch>div>span{color:var(--keim)}
+.xpbalken{height:14px;border-radius:8px;background:var(--p0);overflow:hidden}.xpbalken i{display:block;height:100%;border-radius:8px;background:var(--butter);transform-origin:0 0;transform:scaleX(var(--k));animation:fuell 1.1s .35s cubic-bezier(.3,.9,.3,1) backwards}@keyframes fuell{from{transform:scaleX(var(--v))}}.schirm.still .xpbalken i{animation:none}
+.stern{color:var(--butter);display:grid}.erfolge{list-style:none;padding:0;display:grid;gap:7px}.erfolge li{display:flex;gap:10px;align-items:center}.erfolge.viele{display:flex;flex-wrap:wrap;gap:6px 14px}.erfolge.viele li{gap:5px;font-size:15px}.erfolge.viele svg{width:20px;height:20px}.erfolge b{display:block;line-height:1.2;font-weight:800}.erfolge small{display:block;color:var(--matt);font-size:14px;line-height:1.25}
+.tabelle2{width:100%;border-collapse:collapse;font-size:15px}.tabelle2 th,.tabelle2 td{padding:4px 5px;text-align:right;font-weight:700}.tabelle2 thead th{color:var(--matt);font-size:13px;padding-bottom:2px}.tabelle2 tbody th{text-align:left;padding-left:0}.tabelle2 tbody th>div{display:flex;align-items:center;gap:7px}.tabelle2 tbody th .kopfb{width:32px;height:32px}.tabelle2 tbody th span{overflow-wrap:anywhere;line-height:1.15}.tabelle2 tbody tr+tr>*{border-top:1px solid var(--p2)}.tabelle2 .ich2 th span{color:var(--butter)}.tabelle2 .top{color:var(--keim)}
+
+/* ---------- Rechner: Wahl links, rechts die Bühne mit Raumkarte und Mitspielern ---------- */
+@media(min-width:900px) and (min-height:640px){
+  div.stell{grid-template:"ecke seite" auto "blatt buehne" minmax(0,1fr)/480px minmax(0,1fr);gap:12px 26px;width:100%;margin:0}
+  .stell.raum>.ecke{flex-direction:row}.stell>.blech{align-self:start;max-height:100%;margin:0}.stell .blech>.roll{padding:18px 18px 4px;gap:15px}.stell .blech footer{padding:12px 18px 18px}
+  .stell .wahlreihe button{min-height:92px}.stell .wahlreihe .kopfb{width:82px;height:82px;margin:-11px 0 -10px}.stell .artefakt>.klein{min-height:1.3em}.stell .kartoffel>.klein{min-height:2.6em}.mehr{display:grid;gap:9px}.mehr .chips{justify-content:flex-start}.mehr .chip{min-height:32px;padding:3px 10px}
+  .stell>.seite{grid-row:1/3;z-index:1}.raumkarte{padding:16px 16px 16px 22px;gap:20px}.raumkarte .code2{font-size:46px}.qr2{width:150px;height:150px}
+  /* Die Kartoffeln stehen etwas unter der Mitte, ihre Namen gleich darunter. Tiefer wäre über der Mauer nur Schwarz */
+  .stell .buehne{align-items:start;align-content:start;padding-top:calc(66vh - 72px)}.stell .buehne .leute2{width:min(100%,720px);grid-template-columns:repeat(3,minmax(0,1fr))}.stell .buehne .leute2[data-n="1"]{width:230px;grid-template-columns:1fr}.stell .buehne .leute2[data-n="2"]{width:460px;grid-template-columns:1fr 1fr}.stell .buehne .leute2[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}.stell .buehne .mensch2{background:oklch(23% .045 305/.92)}
+ .schirm.ende:has(.ende2){place-items:center start}
+}
+/* Vollbild an und aus: in der Aufstellung quer immer, hochkant erst, wenn man drin ist. In der Pause steht der Knopf neben der Überschrift, ohne sie höher zu machen */
+.stell>.ecke .vollbild{display:none}.vollbild-an .stell>.ecke .vollbild{display:inline-flex}.fenster>.titel .vollbild{margin:-8px -4px -8px 0}
+/* „Quer spielen“ bei eingeschalteter Drehsperre: liegt am Rand, der gerade oben ist, und steht schon so herum, wie man das Handy hält */
+#drehen{--g:var(--hell);--k:oklch(80% .035 310);color:var(--p0);position:absolute;z-index:60;top:50%;width:max-content;font-size:17px;box-shadow:inset 0 -4px 0 var(--k),0 0 0 4px oklch(17% .035 305/.5);animation:rein .28s}#drehen.nurbild{padding:8px 11px 11px;opacity:.86}#drehen.nurbild>span:last-child{display:none}#drehen[data-grad="90"]{right:calc(var(--r) + 34px);translate:50% -50%;rotate:90deg}#drehen[data-grad="-90"]{left:calc(var(--l) + 34px);translate:-50% -50%;rotate:-90deg}
+/* Niedrige, schmale Fenster am Rechner */
+@media(max-height:480px) and (max-width:559px){div.stell{grid-template:"ecke seite" auto "blatt buehne" minmax(0,1fr)/minmax(0,54vw) minmax(0,1fr);width:100%;margin:0}.stell.raum>.ecke{flex-direction:row}.stell>.seite{grid-row:1/3}.qr2{width:84px;height:84px}.fenster.ende2{display:flex}}
+
+/* ---------- Handy quer: außen die Knöpfe, daneben die Wahl, rechts die Kartoffeln und unter dem Daumen die große Taste.
+   Alles steht ohne Rollen da, auch wenn Chrome oben seine Adresse zeigt (dann bleiben nur 330 Punkte). Dieselbe Grenze steht als QUER in ui/drehen.js ---------- */
+@media(max-height:480px) and (min-width:560px){
+  .schirm{padding:max(10px,var(--o)) max(14px,var(--r)) max(10px,var(--u)) max(14px,var(--l))}
+  div.stell{grid-template:"ecke wahl seite" auto "ecke wahl buehne" minmax(0,1fr) "ecke wahl fuss" auto/48px minmax(0,1.2fr) minmax(0,1fr);gap:8px 14px;width:100%;margin:0}
+  .stell>.ecke,.stell.raum>.ecke{flex-direction:column;gap:9px}.stell>.ecke .vollbild{display:inline-flex}
+  .stell>.blech{display:contents}
+  .stell .blech>.roll{grid-area:wahl;display:flex;flex-direction:column;justify-content:space-between;gap:7px;padding:10px 13px 11px;background:var(--p1);border-radius:22px}
+  .stell .blech footer{grid-area:fuss;padding:0;gap:7px;align-items:stretch}
+  /* Die Karten nehmen sich, was an Höhe übrig ist: 66 Punkte mit Adresszeile und Kerbe, bis 98 im Vollbild */
+  .stell .blech>.roll>.feld{flex:1 1 auto;display:flex;flex-direction:column;gap:5px}.stell .wahlreihe{flex:1 1 auto;max-height:98px}
+  .stell .feld>span:first-child{font-size:14px;line-height:1.1}.stell .kartoffel>.klein{display:none}.stell .artefakt>.klein{min-height:2.5em;font-size:13.5px;line-height:1.25}
+  .stell .wahlreihe button{min-height:66px;padding:4px 3px 6px;border-radius:15px;gap:1px}.stell .wahlreihe b{font-size:13.5px}.stell .wahlreihe .kopfb{width:53px;height:53px;margin:-6px 0 -7px}
+  .stell .regel{min-height:46px;padding:4px 12px 5px 7px;gap:9px;border-radius:15px}.stell .regel .bild{scale:.84;margin:-3px}.stell .regel b{font-size:15px}.stell .regel small{font-size:13.5px;line-height:1.25}.stell div.regel{padding-left:2px}
+  /* Rechts unten: die gelbe Taste, links daneben, worauf man wartet */
+  .stell .blech footer:has(.warten):has(.knopf){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stell .warten{background:oklch(17% .035 305/.86);border-radius:18px;padding:6px 9px;min-height:48px;font-size:14.5px;line-height:1.2}.stell .warten [data-los]{font-size:24px}
+  .ichschild{font-size:14px;padding:6px 14px 7px}.stell .zahl{font-size:84px;top:38%}
+  /* Namen unter den Kartoffeln, höchstens zwei Reihen */
+  .stell .buehne .leute2{width:100%;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.stell .buehne .leute2[data-n="1"]{width:min(100%,220px);grid-template-columns:minmax(0,1fr)}.stell .buehne .leute2[data-n="3"]>:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 3px)}
+  .stell .buehne .leute2:is([data-n="5"],[data-n="6"]){grid-template-columns:repeat(6,minmax(0,1fr))}.stell .buehne .leute2:is([data-n="5"],[data-n="6"])>*{grid-column:span 2;grid-template-columns:minmax(0,1fr);position:relative;padding:3px 7px 4px 9px;min-width:0}.stell .buehne .leute2 span{min-width:0}.stell .buehne .leute2[data-n="5"]>:nth-child(4){grid-column:2/span 2}
+  .stell .buehne .mensch2{background:oklch(17% .035 305/.86);min-height:40px;padding:3px 8px 4px 6px;gap:7px;border-radius:13px}.stell .buehne button.mensch2{min-height:44px}.stell .buehne .mensch2 .kopfb{width:28px;height:28px}.stell .buehne .mensch2 b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stell .buehne .mensch2 small{line-height:1.15}.stell .buehne .mensch2.ich2{box-shadow:inset 0 0 0 2px var(--p4)}
+  .stell .buehne .leute2:is([data-n="5"],[data-n="6"]) :is(.kopfb,.du){display:none}.stell .buehne .leute2:is([data-n="5"],[data-n="6"]) .ico{position:absolute;top:4px;right:4px;scale:.75}.stell .buehne .leute2:is([data-n="5"],[data-n="6"]) button.mensch2{padding-right:19px}
+  /* Raum: Code und Einladen in einer Zeile. Der QR-Code hängt darunter, solange neben den Kartoffeln Platz ist, sonst zeigt ihn „Einladen“ */
+  .stell>.seite{justify-self:stretch;display:grid;justify-items:end}
+  .raumkarte{width:100%;position:relative;padding:0;gap:0;background:none;border-radius:0}.raumkarte>div{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;align-content:center;gap:9px;min-height:48px;padding:2px 2px 2px 14px;background:var(--p1);border-radius:16px}.raumkarte .code2{font-size:27px}.raumkarte .knopf{min-height:44px}
+  .qr2{display:none;position:absolute;top:calc(100% + 8px);right:0;width:92px;height:92px}.stell:has(.leute2:is([data-n="1"],[data-n="2"])) .qr2{display:block}
+  .stell.raum:has(.leute2:is([data-n="1"],[data-n="2"]))>.buehne{margin-right:100px}.stell.raum>.buehne .leute2[data-n="2"]{width:calc(100% + 100px);margin-right:-100px}
+  /* So wird gespielt: vier Fragen in zwei Reihen, „Fertig“ rechts unten */
+  .regeln .fenster{display:grid;grid-template-columns:minmax(0,292px) minmax(0,1fr) 124px;gap:5px 18px;width:min(100%,790px);align-content:start;overflow-y:auto}.regeln .fenster>header{grid-column:1/-1}.regeln .roll,.modusfeld,.timerfeld{display:contents!important}
+  .regeln .roll>.feld:nth-child(n+2):not(.timerfeld),.timerfeld>.feld,.modusfeld>.feld{align-content:start;gap:6px}.modusfeld>.feld{grid-area:2/1}.modusfeld>.klein{grid-area:3/1/4/-1}.regeln .roll>:nth-child(2){grid-area:2/2/3/-1}.regeln .roll>:nth-child(3){grid-area:4/1;margin-top:8px}.timerfeld>.feld{grid-area:4/2;margin-top:8px}.timerfeld>.klein{grid-area:5/2/6/-1}
+  .regeln .fenster>.knopf{grid-area:4/3;align-self:end}.regeln .fenster:not(:has(.timerfeld))>.knopf{grid-area:4/2/5/-1}.regeln .segment{gap:5px}.regeln .segment button{padding:8px 7px;font-size:14.5px}
+  /* Spitzname: links, wozu, rechts das Feld. Zum Anmelden stehen beide Felder nebeneinander */
+  .name .fenster{width:min(100%,700px);gap:10px 22px}.name .fenster>*{grid-column:1}.name .fenster>header{grid-column:1/-1}.name .namensfrage{grid-column:2;grid-row:2/4;gap:8px;align-content:start}.name .namensfrage .verweis{justify-self:center}
+  .name .namensfrage:has([type=password]){grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.name .namensfrage:has([type=password]) .fehlt{grid-column:1/-1}
+  /* Einladen: links, wer gerade da ist, rechts der Code zum Abfotografieren und der Link */
+  .einladung .fenster{display:grid;grid-template:"kopf kopf" auto "leute code" minmax(0,1fr) "leute teilen" auto/minmax(0,1fr) minmax(0,236px);gap:8px 20px;width:min(100%,740px);max-height:100%}.einladung .fenster>header{grid-area:kopf}.einladung .roll{display:contents}
+  .einladung .liste{grid-area:leute;align-content:start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--p4) transparent;padding-right:4px}.einladung .qrgross{grid-area:code;gap:6px;align-content:start}.einladung .qrgross .qr{--g:min(100vh - 206px,190px);width:var(--g);height:var(--g);padding:7px}@supports(height:1dvh){.einladung .qrgross .qr{--g:min(100dvh - 206px,190px)}}.einladung .qrgross .klein{font-size:13.5px;line-height:1.25}.einladung .fenster>.knopf{grid-area:teilen}
+  .einladung .fenster:not(:has(.qrgross)){grid-template:"kopf" auto "leute" minmax(0,1fr)/minmax(0,1fr);width:min(100%,560px)}.einladung .fenster:not(:has(.liste)){grid-template:"kopf kopf" auto "code teilen" auto/auto minmax(0,1fr);width:min(100%,560px);align-items:center}
+  /* Ergebnis: links, was war und was es dafür gibt, rechts die Tabelle und darunter die Tasten. Spielt man allein oder zu zweit, passt alles links hinein, und rechts jubeln die Kartoffeln */
+  .schirm.ende:has(.ende2){place-items:center;padding-left:max(14px,var(--l))}
+  .fenster.ende.ende2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:repeat(4,auto) minmax(0,1fr);grid-auto-rows:auto;gap:7px 22px;width:min(100%,830px);overflow-y:auto}.fenster.ende.ende2>h2{grid-column:1;font-size:26px}.ende2>.roll{display:contents}.ende2 .roll>*{grid-column:1}.ende2 .roll>.text{font-size:14.5px;line-height:1.3}
+  .ende2 .roll>.tabelle2{grid-column:2;grid-row:1/5;align-self:start}.tabelle2{font-size:14.5px}.tabelle2 th,.tabelle2 td{padding:2px 5px}.tabelle2 tbody th .kopfb{width:26px;height:26px}
+  .fenster.ende.ende2>.tasten{grid-column:2;grid-row:5;align-self:end;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ende2 .tasten>.gelb:nth-last-child(3),.ende2 .tasten>.warten,.ende2 .tasten>.warten + .knopf{grid-column:1/-1}.ende2 .tasten .knopf.gross{min-height:48px;padding:7px 6px 10px;font-size:16px;white-space:normal;text-wrap:balance}.ende2 .tasten .gelb.gross{font-size:18px}
+  .schirm.ende:has(.ende2):not(:has(tbody tr:nth-child(3))){place-items:center start}.fenster.ende.ende2:not(:has(tbody tr:nth-child(3))){grid-template:none/minmax(0,1fr);width:min(57vw,500px)}
+  .ende2:not(:has(tbody tr:nth-child(3))) .roll>.tabelle2{grid-area:auto}.fenster.ende.ende2:not(:has(tbody tr:nth-child(3)))>.tasten{position:absolute;right:max(14px,var(--r));bottom:max(10px,var(--u));width:min(37vw,330px)}
+  .xpb{gap:6px;padding:9px 13px 10px;border-radius:16px}.xpb>div>b{font-size:22px}.xpbalken{height:11px}.erfolge{gap:4px}.erfolge small{line-height:1.2}
+}
+/* Kurze Handys: „Knollenbombe“ und „Süßkartoffel“ sollen in eine Zeile passen */
+@media(max-height:480px) and (min-width:560px) and (max-width:719px){div.stell{grid-template-columns:48px minmax(0,1.4fr) minmax(0,1fr);gap:8px 10px}.stell .wahlreihe{gap:6px}.stell .wahlreihe button{padding-left:1px;padding-right:1px}.stell .wahlreihe b{font-size:12.5px}.stell .regel b{font-size:14px}.raumkarte small{display:none}.raumkarte>div{grid-template-columns:minmax(0,1fr) auto;padding-left:12px;gap:4px}.raumkarte .code2{font-size:24px}.raumkarte .knopf{padding:8px 10px 10px;gap:6px}}
+@media(max-height:480px) and (min-width:560px) and (max-width:789px){.regeln .fenster{gap:5px 14px}.regeln .segment button{padding:8px 4px;font-size:14px}}
+@media(max-height:480px) and (min-width:700px) and (min-height:352px){
+  .stell .wahlreihe .kopfb{width:66px;height:66px}.stell .regel{min-height:50px}
+}
+@media(max-height:480px) and (min-width:700px) and (min-height:376px){
+  .stell .kartoffel>.klein{display:block;line-height:1.2}.stell .wahlreihe .kopfb{width:72px;height:72px}.stell .artefakt .wahlreihe .bild{scale:1.12;margin:1px 0}.stell .blech footer .knopf{min-height:54px}
+}
